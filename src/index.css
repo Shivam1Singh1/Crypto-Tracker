@@ -1,19 +1,205 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:wght@100..900&display=swap');
 
+/* Design tokens, in two palettes. */
+
+:root,
+[data-theme='dark'] {
+    --page-base: #08080c;
+    /* Midnight slate: a near-neutral base with the violet held back to a faint wash. */
+    --page-gradient:
+        radial-gradient(1000px 600px at 12% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+        radial-gradient(820px 520px at 90% 0%, rgba(45, 212, 191, 0.07), transparent 60%),
+        linear-gradient(170deg, #08080c 0%, #0b0b12 55%, #0a1014 100%);
+    /* Two layers: a tight contact shadow plus a wide ambient one. */
+    --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 36px rgba(0, 0, 0, 0.45);
+    --panel-blur: blur(14px);
+    --nav-bg: rgba(8, 8, 12, 0.72);
+    --logo-filter: none;
+    --heading-gradient: linear-gradient(96deg, #ffffff 12%, #c4b5fd 58%, #5eead4 100%);
+
+    /* Shared with the day palette, so both themes read as one product. */
+    --accent: #8b5cf6;
+    --accent-strong: #7c3aed;
+    --accent-soft: rgba(139, 92, 246, 0.16);
+
+    /* Off-white: pure white glares on near-black and reads heavier. */
+    --text: #f4f4f6;
+    --text-muted: #a1a1ad;
+    --text-dim: #71717f;
+
+    --surface: rgba(255, 255, 255, 0.03);
+    --surface-hover: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+
+    --card: #111118;
+    --card-hover: #16161f;
+    --hairline: #1e1e28;
+    --head-bg: rgba(255, 255, 255, 0.02);
+    --option-bg: #111118;
+
+    --up: #34d399;
+    --down: #f87171;
+    --star: #fbbf24;
+    --star-soft: rgba(251, 191, 36, 0.12);
+    --star-border: rgba(251, 191, 36, 0.3);
+    /* Sits on the amber star chip, which is too bright for white text. */
+    --on-accent: #0c0c12;
+
+    --link: #c4b5fd;
+    --gridline: rgba(255, 255, 255, 0.06);
+    --skeleton-from: rgba(255, 255, 255, 0.04);
+    --skeleton-to: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme='light'] {
+    --page-base: #f1ecff;
+    /* Three tinted glows — violet, teal and rose — over a lavender-to- mint base. */
+    --page-gradient:
+        radial-gradient(1100px 620px at 8% -10%, rgba(124, 58, 237, 0.28), transparent 62%),
+        radial-gradient(900px 560px at 94% 2%, rgba(13, 180, 165, 0.22), transparent 62%),
+        radial-gradient(760px 520px at 52% 106%, rgba(236, 72, 153, 0.16), transparent 60%),
+        linear-gradient(170deg, #efe9ff 0%, #e7edff 50%, #ddf6f0 100%);
+    --panel-shadow: 0 1px 2px rgba(23, 16, 51, 0.06), 0 12px 30px rgba(23, 16, 51, 0.1);
+    --panel-blur: blur(12px);
+    --nav-bg: rgba(241, 236, 255, 0.72);
+    /* The brand mark is white on transparent, so it vanishes against a pale background. */
+    --logo-filter: brightness(0) saturate(100%) opacity(0.85);
+    --heading-gradient: linear-gradient(96deg, #2a1065 8%, #6d28d9 52%, #0f8a7c 100%);
+
+    /* Deepened from the night accent to hold contrast on a pale page. */
+    --accent: #6d28d9;
+    --accent-strong: #5b21b6;
+    --accent-soft: rgba(109, 40, 217, 0.12);
+
+    --text: #171033;
+    --text-muted: #4a4363;
+    --text-dim: #6e6788;
+
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-hover: rgba(255, 255, 255, 0.95);
+    --border: rgba(23, 16, 51, 0.12);
+    --border-strong: rgba(23, 16, 51, 0.2);
+
+    --card: #ffffff;
+    --card-hover: #f7f5ff;
+    --hairline: #e4e0f2;
+    --head-bg: rgba(23, 16, 51, 0.04);
+    --option-bg: #ffffff;
+
+    /* Darkened for a light background; the night values glare on white. */
+    --up: #00875a;
+    --down: #d32f2f;
+    --star: #b7791f;
+    --star-soft: rgba(183, 121, 31, 0.12);
+    --star-border: rgba(183, 121, 31, 0.4);
+    --on-accent: #ffffff;
+
+    --link: #5b21b6;
+    --gridline: rgba(23, 16, 51, 0.09);
+    --skeleton-from: rgba(23, 16, 51, 0.05);
+    --skeleton-to: rgba(23, 16, 51, 0.1);
+}
+
+/* Shape tokens, shared by both palettes. */
+:root {
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    /* Tightened from 16px: the slate palette reads crisper. */
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    /* Shared by the market table header and every row, so the columns of both always line up. */
+    --table-columns: 0.6fr 2.4fr 1.3fr 1.1fr 6.5rem 1.6fr;
+}
+
 * {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  font-family: "Outfit", "Poppins";
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', 'Poppins', sans-serif;
 }
 
 a {
-  text-decoration: none;
-  color: inherit;
+    text-decoration: none;
+    color: inherit;
+}
+
+body {
+    background: var(--page-base);
 }
 
 .app {
-  min-height: 100vh;
-  color: white;
-  background: linear-gradient(#0b004e, #1d152f, #002834);
+    min-height: 100vh;
+    color: var(--text);
+    background: var(--page-gradient);
+    background-repeat: no-repeat;
+    /* Keeps the glows in the viewport instead of scrolling off a long page. */
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    /* Repaints smoothly when the theme is switched, rather than snapping. */
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Keeps the footer at the bottom on short pages. */
+.app > :nth-child(2) {
+    flex: 1;
+}
+
+/* A single visible focus ring for every interactive element. */
+:where(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Shared button styles. */
+
+.button-primary {
+    padding: 10px 26px;
+    font-size: 15px;
+    /* Always white: the accent stays dark enough in both palettes. */
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.button-primary:hover {
+    background: var(--accent-strong);
+}
+
+.button-ghost {
+    padding: 8px 18px;
+    font-size: 14px;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.button-ghost:hover:not(:disabled) {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.button-ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }

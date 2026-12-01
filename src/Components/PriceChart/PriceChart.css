@@ -1,0 +1,73 @@
+.price-chart {
+    margin: 0;
+    width: 100%;
+}
+
+.price-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Gridlines sit well below the line in contrast. */
+.chart-gridline {
+    stroke: var(--gridline);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.chart-axis-label {
+    fill: var(--text-dim);
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.chart-marker line {
+    stroke: var(--text-dim);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+}
+
+.chart-marker circle {
+    stroke: var(--card);
+    stroke-width: 2.5;
+}
+
+.chart-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-height: 24px;
+    margin-top: 10px;
+    padding-left: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.readout-price {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.readout-date,
+.readout-hint {
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+.chart-empty {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    color: var(--text-dim);
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    .chart-axis-label {
+        font-size: 14px;
+    }
+}

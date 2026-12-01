@@ -2,11 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cryptoplace</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Crypto Tracker — Live Cryptocurrency Prices</title>
+    <meta
+      name="description"
+      content="Track live cryptocurrency prices, market capitalisation and 24-hour movement, with price history charts. Built with React and the CoinGecko API."
+    />
+    <meta name="theme-color" content="#0b004e" />
   </head>
   <body>
+    <script>
+      // Applies the stored theme before the app renders.
+      // Without this the page paints in the default palette first and
+      // visibly flips once React mounts.
+      (function () {
+        try {
+          var raw = localStorage.getItem('crypto-tracker:theme');
+          var stored = raw ? JSON.parse(raw) : null;
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          // Blocked storage or no matchMedia: the CSS default applies.
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,8 +1,25 @@
 .footer {
+    /* Auto-margined flex items do not stretch; see Coin.css. */
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 22px 16px;
     text-align: center;
-    margin: auto;
-    max-width: 80%;
-    border-top: 1px solid #989898;
-    padding: 15px 0px;
     font-size: 13px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+}
+
+.footer a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.footer a:hover {
+    color: var(--text);
+}
+
+.footer-credit {
+    margin-top: 5px;
 }

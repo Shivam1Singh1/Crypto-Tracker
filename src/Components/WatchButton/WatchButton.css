@@ -1,0 +1,34 @@
+.watch-button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.watch-button svg {
+    width: 100%;
+    height: 100%;
+}
+
+.watch-button--sm {
+    width: 20px;
+    height: 20px;
+}
+
+.watch-button--lg {
+    width: 28px;
+    height: 28px;
+}
+
+.watch-button:hover {
+    color: var(--star);
+    transform: scale(1.15);
+}
+
+.watch-button.is-watched {
+    color: var(--star);
+}

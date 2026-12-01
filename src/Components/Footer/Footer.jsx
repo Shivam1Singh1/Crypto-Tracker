@@ -1,12 +1,17 @@
-import React from 'react'
-import './Footer.css'
+import './Footer.css';
 
-const Footer = () => {
-    return (
-        <div className='footer'>
-            <p>Copyright @ 2024, Cryptoplace - All Rights Reserved.</p>
-        </div>
-    )
-}
+// Site footer, with attribution for the data source.
+const Footer = () => (
+  <footer className="footer">
+    {/* Derived from the clock so the notice does not silently go stale. */}
+    <p>Copyright © {new Date().getFullYear()}, Crypto Tracker - All Rights Reserved.</p>
+    <p className="footer-credit">
+      Market data by{' '}
+      <a href="https://www.coingecko.com" target="_blank" rel="noreferrer noopener">
+        CoinGecko
+      </a>
+    </p>
+  </footer>
+);
 
-export default Footer
+export default Footer;
